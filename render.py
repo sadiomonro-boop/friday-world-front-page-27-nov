@@ -4,7 +4,7 @@
 Fresh code written for news-image-20261127. Draws everything with PIL
 vector art: masthead, KPI strip, 12 illustrated story cards (1 hero +
 3 leads + 8 mids, each with its own drawn scene), dot-matrix world map
-with numbered pins, UTC timeline, 26 dated briefs, DATE CHECK bar and
+with numbered pins, UTC timeline, 16 dated briefs, DATE CHECK bar and
 footer sources line. Deterministic: no randomness, no network, no time.
 """
 import os
@@ -463,25 +463,23 @@ BRIEFS = [
     (20, "UN names 16 hunger hotspots; famine risk in Sudan, S. Sudan", "FAO / WFP"),
     (21, "Drone enters Latvian airspace; NATO jets scrambled in Baltics", "ERR"),
     (22, "UN rights chief condemns Costa Rica bar on UN rapporteur", "Reuters"),
-    (23, "Hamas chief's son survives dawn Gaza airstrike; 5 killed", "Reuters"),
+    (23, "Hamas chief's son survives dawn Gaza airstrike; 5 killed in separate strikes", "Reuters"),
     (24, "Kospi jumps 4.34% to 4,915.68; Kosdaq up 8.13%", "Yonhap"),
-    (25, "Black Friday online sales pass $13bn, Adobe says", "Reuters"),
+    (25, "Black Friday online sales set to pass $13bn, Adobe says", "Reuters"),
     (26, "North Korean troops crossed border ~90 times since August", "Yonhap"),
     (27, "Knesset speaker accuses Netanyahu of stalling for new vote", "Maariv"),
-    (28, "IOM: 383,000+ displaced from Sudan's Kordofan in a year", "IOM"),
-    (29, "UNHCR warns funding cuts threaten vital protection work", "UNHCR"),
-    (30, "Estonia to shut all five Russia crossings from 1 Dec", "Baltic Monitor"),
+    (28, "UNHCR warns funding cuts threaten vital protection work", "UNHCR"),
 ]
 
 KPIS = [("155", "DRONES LAUNCHED"), ("110", "DOWNED BY 08:00"),
         ("€45BN", "UKRAINE LOAN BACKED BY 24"), ("65/130", "NZ COALITION SEATS"),
         ("$95.44", "BRENT CLOSE"), ("500,000+", "STILL WITHOUT POWER")]
 
-REGIONS = [("EUROPE", 5), ("N. AMERICA", 8), ("MIDDLE EAST", 4), ("ASIA", 7),
-           ("AFRICA", 2), ("OCEANIA", 1), ("GLOBAL", 3)]
+REGIONS = [("EUROPE", 4), ("N. AMERICA", 8), ("MIDDLE EAST", 4), ("ASIA", 7),
+           ("AFRICA", 1), ("OCEANIA", 1), ("GLOBAL", 3)]
 
 TIMELINE = [("01:00", "NZ 65/130"),
-            ("01:40", "Brent $96.19"),
+            ("01:40", ""),
             ("08:06", "155 drones"),
             ("13:57", "WHO Ebola guidance"),
             ("20:00", "Kick-off"),
@@ -572,7 +570,7 @@ def render():
     # masthead
     d.text((M, 4), "THE WORLD TODAY", font=font(36, True), fill=INK)
     d.text((W - M - 250, 11), "FRIDAY  •  27 NOVEMBER 2026", font=font(15, True), fill=RED)
-    d.text((M, 46), "30 stories from five continents — every one first reported on Friday 27 November 2026",
+    d.text((M, 46), "28 stories from five continents — every one first reported on Friday 27 November 2026",
            font=font(13), fill=MUTED)
     d.rectangle([M, 68, W - M, 71], fill=RED)
     y = 76
@@ -629,7 +627,7 @@ def render():
             d.text((bx, byy), name, font=font(8, True), fill=INK)
             d.text((bx + 82, byy), str(cnt), font=font(8, True), fill=RED)
             d.rectangle([bx + 94, byy + 2, bx + 94 + cnt * 6, byy + 8], fill=NAVY)
-    d.text((rx, ry + 4 * 12 + 4), "TOTAL  30 STORIES", font=font(9, True), fill=NAVY)
+    d.text((rx, ry + 4 * 12 + 4), "TOTAL  28 STORIES", font=font(9, True), fill=NAVY)
     y += map_h + 6
     # UTC timeline
     d.text((M, y), "THE DAY IN UTC", font=font(10, True), fill=INK)
@@ -645,7 +643,7 @@ def render():
                fill=MUTED)
     y += 36
     # briefs
-    d.text((M, y), "18 MORE STORIES  •  ALL FIRST REPORTED FRIDAY 27 NOVEMBER 2026",
+    d.text((M, y), "16 MORE STORIES  •  ALL FIRST REPORTED FRIDAY 27 NOVEMBER 2026",
            font=font(10, True), fill=INK)
     y += 13
     colw = (W - 2 * M - 2 * 10) // 3
@@ -669,7 +667,8 @@ def render():
            font=font(7, True), fill=(255, 255, 255))
     d.text((M + 6, y + 12),
            "Trump–Rutte NATO statement (26 Nov)  •  Ebola 12,000 milestone (26 Nov)  •  Kim Jong Un nuclear tour (26 Nov)  •  "
-           "Nvidia halt (26 Nov)  •  ECB chief pick (26 Nov)  •  UK migration 77,000 (26 Nov)",
+           "Nvidia halt (26 Nov)  •  ECB chief pick (26 Nov)  •  UK migration 77,000 (26 Nov)  •  "
+           "Estonia border closure (announced 15 Nov)",
            font=font(7, True), fill=(255, 255, 255))
     d.text((M + 6, y + 21),
            "Cairo tanker fire (25 Nov)  •  SCOTUS asylum (13 Nov)  •  Trump GDP probe (26 Nov)  •  Tube strike (26 Nov)  •  "
@@ -677,7 +676,8 @@ def render():
            font=font(7, True), fill=(255, 255, 255))
     d.text((M + 6, y + 30),
            "Costa Rica bar (26 Nov)  •  Sierra Leone deaths (26 Nov)  •  Aleema Khan delay (26 Nov)  •  "
-           "Kurdistan rallies (26 Nov)  •  Hera DART photos (25 Nov)  •  Bangladesh orders (22 Nov)",
+           "Kurdistan rallies (26 Nov)  •  Hera DART photos (25 Nov)  •  Bangladesh orders (22 Nov)  •  "
+           "IOM Kordofan displacement (26 Nov)",
            font=font(7, True), fill=(255, 255, 255))
     y += 46
     # footer
