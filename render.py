@@ -336,20 +336,75 @@ def scene_china(d, x, y, w, h):
     d.text((x + 8, y + h - 20), "+3.74%", font=font(13, True), fill=RED)
 
 
+def scene_ship(d, x, y, w, h):
+    d.rectangle([x, y, x + w, y + h], fill=(16, 42, 68))
+    # sea
+    d.rectangle([x, y + int(h * .62), x + w, y + h], fill=(24, 78, 120))
+    for wx in range(6, w - 6, 26):
+        d.line([x + wx, y + int(h * .72), x + wx + 12, y + int(h * .72)], fill=(140, 190, 220),
+               width=2)
+        d.line([x + wx + 6, y + int(h * .86), x + wx + 18, y + int(h * .86)],
+               fill=(140, 190, 220), width=2)
+    # bulk carrier hull + containers
+    d.polygon([(x + 12, y + int(h * .58)), (x + w - 12, y + int(h * .58)),
+               (x + w - 26, y + int(h * .78)), (x + 26, y + int(h * .78))],
+              fill=(120, 40, 36))
+    for cx, cc in [(int(w * .2), RED), (int(w * .38), GOLD), (int(w * .56), TEAL),
+                   (int(w * .72), (200, 200, 200))]:
+        d.rectangle([x + cx, y + int(h * .34), x + cx + 22, y + int(h * .58)], fill=cc,
+                    outline=INK)
+    # bridge tower
+    d.rectangle([x + w - 34, y + int(h * .26), x + w - 16, y + int(h * .58)], fill=(230, 230, 230))
+    # strike burst at the stern
+    bx, by = x + 22, y + int(h * .5)
+    for k in range(8):
+        import math
+        a = k * math.pi / 4
+        d.line([bx, by, bx + int(14 * math.cos(a)), by + int(14 * math.sin(a))],
+               fill=(255, 170, 40), width=3)
+    d.ellipse([bx - 6, by - 6, bx + 6, by + 6], fill=(255, 200, 60))
+    # smoke
+    d.ellipse([x + 8, y + 8, x + 30, y + 26], fill=(150, 150, 150))
+    d.ellipse([x + 22, y + 2, x + 40, y + 18], fill=(180, 180, 180))
+
+
+def scene_spain(d, x, y, w, h):
+    d.rectangle([x, y, x + w, y + h], fill=(252, 240, 214))
+    # spanish flag stripes across the top
+    d.rectangle([x, y, x + w, y + 10], fill=(170, 20, 20))
+    d.rectangle([x, y + 10, x + w, y + 20], fill=(255, 200, 0))
+    d.rectangle([x, y + 20, x + w, y + 30], fill=(170, 20, 20))
+    # parliament building
+    d.rectangle([x + 10, y + int(h * .45), x + w - 10, y + h - 6], fill=(200, 190, 170),
+                outline=(140, 130, 110))
+    for cx in range(int(w * .12), int(w * .88), 22):
+        d.rectangle([x + cx, y + int(h * .55), x + cx + 10, y + h - 14], fill=(90, 80, 70))
+    d.polygon([(x + 8, y + int(h * .45)), (x + w // 2, y + int(h * .28)),
+               (x + w - 8, y + int(h * .45))], fill=(160, 40, 40))
+    # ballot box + paper
+    d.rectangle([x + int(w * .62), y + h - 34, x + w - 12, y + h - 4], fill=(255, 255, 255),
+                outline=NAVY)
+    d.rectangle([x + int(w * .66), y + h - 40, x + w - 16, y + h - 34], fill=NAVY)
+    d.polygon([(x + int(w * .7), y + h - 52), (x + int(w * .8), y + h - 52),
+               (x + int(w * .76), y + h - 40), (x + int(w * .68), y + h - 40)],
+              fill=(255, 255, 255), outline=INK)
+
+
 SCENES = {"drones": scene_drones, "eu": scene_eu, "mecca": scene_mecca,
           "gaza": scene_gaza, "nato": scene_nato, "nz": scene_nz,
           "oil": scene_oil, "storm": scene_storm, "cyber": scene_cyber,
-          "karachi": scene_karachi, "ebola": scene_ebola, "china": scene_china}
+          "karachi": scene_karachi, "ebola": scene_ebola, "china": scene_china,
+          "ship": scene_ship, "spain": scene_spain}
 
 # ---------------------------------------------------------------- data
 CARDS = [
     dict(n=1, kind="hero", scene="drones", tag="UKRAINE  •  WAR", badge=("CONFIRMED", NAVY),
          head="RUSSIA FIRES 155 DRONES AT UKRAINE",
-         deck="83 jet-powered Shaheds; air defences down 110 by 08:00; strikes hit 27 sites; 6 killed; power cut in 6 regions.",
-         why="WHY IT MATTERS: The biggest jet-drone night of the war tests Ukraine's grid before winter.",
+         deck="83 jet-powered drones among 155 launched; defences down 110 by 08:00; strikes hit 27 sites. Six killed across Ukraine in the day's attacks; power cut in 6 regions.",
+         why="WHY IT MATTERS: A night of drone strikes tests Ukraine's grid before winter.",
          src="Ukrinform / Ukrainian Air Force"),
     dict(n=2, kind="lead", scene="eu", tag="EUROPE  •  EU SUMMIT", badge=("OFFICIAL", NAVY),
-         head="EU SUMMIT FAILS ON BUDGET AND €45BN UKRAINE LOAN",
+         head="EU SUMMIT FAILS ON BUDGET; UKRAINE LOAN BACKED BY 24, DECISION IN DECEMBER",
          deck="12+ hours in Brussels end with no deal on the 2028–2034 budget; 24 states backed the loan; decision deferred to December.",
          why="WHY IT MATTERS: Kyiv's 2027 funding hangs on a December rerun.",
          src="Associated Press"),
@@ -358,14 +413,14 @@ CARDS = [
          deck="Turkey ratifies the joint defence pact with Saudi Arabia and Pakistan; an attack on one is an attack on all; talks hosted in Islamabad.",
          why="WHY IT MATTERS: A new Muslim-world security bloc takes shape.",
          src="Reuters"),
-    dict(n=4, kind="lead", scene="gaza", tag="GAZA  •  CONFLICT", badge=("REPORTED", RED),
-         head="ISRAELI STRIKES KILL 10 IN GAZA, INCLUDING SENIOR HAMAS OFFICIAL",
-         deck="Khaled Abu Nada killed in Deir al-Balah — the third senior Hamas figure killed since Tuesday; Hamas weighs a response under the year-old ceasefire.",
-         why="WHY IT MATTERS: The ceasefire's survival is now in doubt.",
-         src="Reuters / AP"),
-    dict(n=5, kind="mid", scene="nato", tag="USA  •  NATO", badge=("REPORTED", RED),
-         head="TRUMP REWORDS JOINT NATO STATEMENT WITH RUTTE",
-         deck="President alters the shared text and urges Putin to end aggression across Europe; it also urges Kyiv to avoid escalation.",
+    dict(n=4, kind="lead", scene="ship", tag="MIDDLE EAST  •  BLOCKADE", badge=("CONFIRMED", TEAL),
+         head="US DISABLES SHIP TRYING TO RUN IRAN BLOCKADE",
+         deck="CENTCOM aircraft strike the stern of the Palau-flagged Pacific Archer in the Gulf of Oman; crew unharmed; Tehran vows to keep Hormuz shut.",
+         why="WHY IT MATTERS: The blockade standoff now reaches commercial shipping.",
+         src="Reuters"),
+    dict(n=5, kind="mid", scene="spain", tag="EUROPE  •  ELECTION", badge=("CONFIRMED", TEAL),
+         head="SPAIN WRAPS UP ELECTION CAMPAIGN AS SANCHEZ DEFIES POLLS",
+         deck="Parties hold closing rallies Friday ahead of Sunday's snap vote; Sanchez insists he will win a left-wing majority despite adverse polls.",
          src="Reuters"),
     dict(n=6, kind="mid", scene="nz", tag="OCEANIA  •  ELECTION", badge=("OFFICIAL", NAVY),
          head="NEW ZEALAND COUNT LEAVES PARLIAMENT DEADLOCKED",
@@ -376,21 +431,21 @@ CARDS = [
          deck="Brent $95.44 at the close, up ~3% on the week — its first weekly gain in a month; gold steadies near $3,565 after a 15-month low.",
          src="Reuters"),
     dict(n=8, kind="mid", scene="storm", tag="USA  •  WEATHER", badge=("CONFIRMED", TEAL),
-         head="THANKSGIVING NOR'EASTER KNOCKS OUT POWER TO 800,000",
-         deck="East Coast storm floods roads and snarls holiday travel; gusts hit 58 mph in Massachusetts; outages spread across the region.",
+         head="NOR'EASTER LEAVES 500,000+ WITHOUT POWER FRIDAY",
+         deck="Peak outages hit 961,000 on Thursday night; 500,000+ customers are still without power Friday as flooding snarls holiday travel.",
          src="Associated Press"),
     dict(n=9, kind="mid", scene="cyber", tag="USA  •  CYBER", badge=("REPORTED", RED),
          head="HACKERS BREACH US AIR FORCE CLOUD PLATFORM",
          deck="Intruders hit the Air Force's Cloud One system, sources tell Reuters; the scope of the breach is under review.",
          src="Reuters"),
     dict(n=10, kind="mid", scene="karachi", tag="PAKISTAN  •  DISASTER", badge=("CONFIRMED", TEAL),
-         head="KARACHI BUILDING COLLAPSE KILLS 7; 14 STILL MISSING",
-         deck="Rescuers pull bodies from the rubble in Baloch Colony; the search goes on for 14 trapped residents.",
-         src="Associated Press"),
+         head="KARACHI BUILDING COLLAPSE KILLS 8; 10 STILL MISSING",
+         deck="Rescuers pull a worker out alive after 54 hours under the rubble; the search goes on for 10 trapped residents.",
+         src="Associated Press / AFP"),
     dict(n=11, kind="mid", scene="ebola", tag="AFRICA  •  HEALTH", badge=("CONFIRMED", TEAL),
-         head="CONGO EBOLA TOLL PASSES 12,000 CASES",
-         deck="12,021 infections, 5,904 deaths in a Bundibugyo-strain outbreak with no approved vaccine; fighting in Ituri hampers responders.",
-         src="WHO / Reuters"),
+         head="WHO UPDATES EBOLA GUIDANCE AS CASES TOP 12,000",
+         deck="WHO urges faster vaccine trials and better security for responders; over 12,000 cases and 5,900 deaths reported as of 24 November.",
+         src="WHO"),
     dict(n=12, kind="mid", scene="china", tag="CHINA  •  MARKETS", badge=("CONFIRMED", TEAL),
          head="CHINA STOCKS POST BIGGEST DAILY JUMP IN TWO YEARS",
          deck="Shanghai Composite surges 3.74% to 3,606 after a State Council meeting — the best single day in about two years.",
@@ -399,44 +454,36 @@ CARDS = [
 
 BRIEFS = [
     (13, "Steelers beat Broncos 27–5 in Black Friday NFL game", "Sportradar"),
-    (14, "Kim Jong Un tours nuclear plants, orders more tactical weapons", "KCNA"),
-    (15, "Nvidia tells Dell, Supermicro to pause AI server shipments to SE Asia", "Reports"),
-    (16, "US Supreme Court to weigh Trump's border asylum suspension", "AP"),
-    (17, "Eurozone backs Hernandez de Cos to succeed Lagarde as ECB chief", "Reports"),
-    (18, "Trump calls pre-election GDP figures fake, demands Commerce probe", "Reports"),
-    (19, "London hit by 24-hour Tube strike as drivers walk out", "Reports"),
-    (20, "UK net migration falls to 77,000, lowest in three decades", "ONS"),
-    (21, "Cairo fuel-tanker fire kills 31 on highway outside Giza", "Reports"),
-    (22, "Russian sabotage incidents across Europe up 16% in a year", "Study"),
-    (23, "Seoul repatriates six North Koreans found in drifting boat", "Reports"),
-    (24, "Venezuela weighs lifting curbs on opposition politicians", "Reports"),
-    (25, "Asia-Pacific trade pact pursues expansion as members meet", "Reports"),
-    (26, "Myanmar says it will not comply with UN court genocide order", "Reports"),
-    (27, "Costa Rica rejects UN rapporteur on Palestinian territories", "Reports"),
-    (28, "Sierra Leone maternal deaths fall sharply, gaps remain", "Reports"),
-    (29, "Dow futures rise 683 points into shortened Black Friday session", "Reports"),
-    (30, "US goods trade deficit widens to $149.5bn in October", "Reports"),
-    (31, "Quebec premier attacks oath of allegiance to King Charles III", "Reports"),
-    (32, "Pakistan court delays ruling on Imran Khan's sister Aleema again", "Reports"),
-    (33, "Crowds rally across Kurdistan amid tensions with Baghdad", "Reports"),
-    (34, "NASA photos show deep divot in asteroid hit by DART crash", "Reports"),
-    (35, "Spain ends general-election campaigning ahead of Sunday vote", "Reports"),
-    (36, "Duterte ICC trial to open Monday, court announces", "Reports"),
-    (37, "UN names 16 hunger hotspots; famine risk in Sudan, S. Sudan", "FAO / WFP"),
-    (38, "Bangladesh garment wage unrest diverts $254m in orders", "Reuters"),
+    (14, "Seoul repatriates six North Koreans found in drifting boat", "Reuters"),
+    (15, "Asia-Pacific trade pact pursues expansion as members meet", "GOV.UK"),
+    (16, "Dow futures rise 683 points into shortened Black Friday session", "Reports"),
+    (17, "US goods trade deficit widens to $149.5bn in October", "Census"),
+    (18, "Quebec Court of Appeal hears oath case ahead of Dec 1 opening", "Y Media"),
+    (19, "Duterte ICC trial to open Monday, court announces", "ICC"),
+    (20, "UN names 16 hunger hotspots; famine risk in Sudan, S. Sudan", "FAO / WFP"),
+    (21, "Drone enters Latvian airspace; NATO jets scrambled in Baltics", "ERR"),
+    (22, "UN rights chief condemns Costa Rica bar on UN rapporteur", "Reuters"),
+    (23, "Hamas chief's son survives dawn Gaza airstrike; 5 killed", "Reuters"),
+    (24, "Kospi jumps 4.34% to 4,915.68; Kosdaq up 8.13%", "Yonhap"),
+    (25, "Black Friday online sales pass $13bn, Adobe says", "Reuters"),
+    (26, "North Korean troops crossed border ~90 times since August", "Yonhap"),
+    (27, "Knesset speaker accuses Netanyahu of stalling for new vote", "Maariv"),
+    (28, "IOM: 383,000+ displaced from Sudan's Kordofan in a year", "IOM"),
+    (29, "UNHCR warns funding cuts threaten vital protection work", "UNHCR"),
+    (30, "Estonia to shut all five Russia crossings from 1 Dec", "Baltic Monitor"),
 ]
 
 KPIS = [("155", "DRONES LAUNCHED"), ("110", "DOWNED BY 08:00"),
-        ("€45BN", "UKRAINE LOAN STALLED"), ("65/130", "NZ COALITION SEATS"),
-        ("$95.44", "BRENT CLOSE"), ("800,000+", "WITHOUT POWER")]
+        ("€45BN", "UKRAINE LOAN BACKED BY 24"), ("65/130", "NZ COALITION SEATS"),
+        ("$95.44", "BRENT CLOSE"), ("500,000+", "STILL WITHOUT POWER")]
 
-REGIONS = [("EUROPE", 8), ("N. AMERICA", 9), ("MIDDLE EAST", 4), ("ASIA", 9),
-           ("AFRICA", 3), ("OCEANIA", 1), ("S. AMERICA", 1), ("GLOBAL", 3)]
+REGIONS = [("EUROPE", 5), ("N. AMERICA", 8), ("MIDDLE EAST", 4), ("ASIA", 7),
+           ("AFRICA", 2), ("OCEANIA", 1), ("GLOBAL", 3)]
 
-TIMELINE = [("01:40", "Brent $96.19"),
+TIMELINE = [("01:00", "NZ 65/130"),
+            ("01:40", "Brent $96.19"),
             ("08:06", "155 drones"),
-            ("12:00", "NZ 65/130"),
-            ("18:00", "EU: no deal"),
+            ("13:57", "WHO Ebola guidance"),
             ("20:00", "Kick-off"),
             ("23:00", "Steelers 27–5")]
 
@@ -470,7 +517,7 @@ WORLD = [
     "..............................................................",
 ]
 # pin positions (grid col,row) for stories 1..12
-PINS = {1: (36, 3), 2: (28, 5), 3: (40, 10), 4: (35, 10), 5: (8, 5), 6: (56, 21),
+PINS = {1: (34, 3), 2: (28, 5), 3: (40, 10), 4: (44, 11), 5: (25, 7), 6: (56, 21),
         7: (42, 9), 8: (11, 9), 9: (13, 6), 10: (46, 10), 11: (32, 13), 12: (50, 6)}
 
 
@@ -525,7 +572,7 @@ def render():
     # masthead
     d.text((M, 4), "THE WORLD TODAY", font=font(36, True), fill=INK)
     d.text((W - M - 250, 11), "FRIDAY  •  27 NOVEMBER 2026", font=font(15, True), fill=RED)
-    d.text((M, 46), "38 stories from six continents — every one first reported on Friday 27 November 2026",
+    d.text((M, 46), "30 stories from five continents — every one first reported on Friday 27 November 2026",
            font=font(13), fill=MUTED)
     d.rectangle([M, 68, W - M, 71], fill=RED)
     y = 76
@@ -582,7 +629,7 @@ def render():
             d.text((bx, byy), name, font=font(8, True), fill=INK)
             d.text((bx + 82, byy), str(cnt), font=font(8, True), fill=RED)
             d.rectangle([bx + 94, byy + 2, bx + 94 + cnt * 6, byy + 8], fill=NAVY)
-    d.text((rx, ry + 4 * 12 + 4), "TOTAL  38 STORIES", font=font(9, True), fill=NAVY)
+    d.text((rx, ry + 4 * 12 + 4), "TOTAL  30 STORIES", font=font(9, True), fill=NAVY)
     y += map_h + 6
     # UTC timeline
     d.text((M, y), "THE DAY IN UTC", font=font(10, True), fill=INK)
@@ -598,14 +645,14 @@ def render():
                fill=MUTED)
     y += 36
     # briefs
-    d.text((M, y), "26 MORE STORIES  •  ALL FIRST REPORTED FRIDAY 27 NOVEMBER 2026",
+    d.text((M, y), "18 MORE STORIES  •  ALL FIRST REPORTED FRIDAY 27 NOVEMBER 2026",
            font=font(10, True), fill=INK)
     y += 13
     colw = (W - 2 * M - 2 * 10) // 3
     for ci in range(3):
         bx = M + ci * (colw + 10)
         by = y
-        for n, head, src in BRIEFS[ci * 9:(ci + 1) * 9]:
+        for n, head, src in BRIEFS[ci * 6:(ci + 1) * 6]:
             s = "%d. %s — %s" % (n, head, src)
             # shrink to fit one line
             f = font(8)
@@ -613,16 +660,28 @@ def render():
                 s = s[:len(s) - 4].rstrip() + "…"
             d.text((bx, by), s, font=f, fill=INK)
             by += 11
-    y += 9 * 11 + 4
-    # DATE CHECK bar
-    d.rectangle([M, y, W - M, y + 24], fill=RED)
-    d.text((M + 6, y + 5),
+    y += 6 * 11 + 4
+    # DATE CHECK bar — every story removed for a non-27-Nov first report, named
+    d.rectangle([M, y, W - M, y + 40], fill=RED)
+    d.text((M + 6, y + 3),
            "DATE CHECK — NOT 27 NOV: Kuwait drone attack (26 Nov)  •  Jazan refinery strike (26 Nov)  •  "
-           "Bogor mine floods (23 Nov)  •  Thanksgiving NFL tripleheader (26 Nov)",
-           font=font(8, True), fill=(255, 255, 255))
-    y += 30
+           "Bogor mine floods (23 Nov)  •  Thanksgiving NFL tripleheader (26 Nov)  •  Gaza strikes / Abu Nada (26 Nov)",
+           font=font(7, True), fill=(255, 255, 255))
+    d.text((M + 6, y + 12),
+           "Trump–Rutte NATO statement (26 Nov)  •  Ebola 12,000 milestone (26 Nov)  •  Kim Jong Un nuclear tour (26 Nov)  •  "
+           "Nvidia halt (26 Nov)  •  ECB chief pick (26 Nov)  •  UK migration 77,000 (26 Nov)",
+           font=font(7, True), fill=(255, 255, 255))
+    d.text((M + 6, y + 21),
+           "Cairo tanker fire (25 Nov)  •  SCOTUS asylum (13 Nov)  •  Trump GDP probe (26 Nov)  •  Tube strike (26 Nov)  •  "
+           "IISS sabotage study (26 Nov)  •  Venezuela repeal (26 Nov)  •  Myanmar ICJ refusal (26 Nov)",
+           font=font(7, True), fill=(255, 255, 255))
+    d.text((M + 6, y + 30),
+           "Costa Rica bar (26 Nov)  •  Sierra Leone deaths (26 Nov)  •  Aleema Khan delay (26 Nov)  •  "
+           "Kurdistan rallies (26 Nov)  •  Hera DART photos (25 Nov)  •  Bangladesh orders (22 Nov)",
+           font=font(7, True), fill=(255, 255, 255))
+    y += 46
     # footer
-    d.text((M, y), "Sources: AP  •  Reuters  •  BBC  •  AFP  •  Ukrinform  •  WHO  •  KCNA  •  ONS  •  FAO/WFP  •  Sportradar",
+    d.text((M, y), "Sources: AP  •  Reuters  •  BBC  •  AFP  •  Ukrinform  •  WHO  •  ICC  •  ERR  •  Yonhap  •  IOM  •  UNHCR  •  GOV.UK  •  FAO/WFP  •  Sportradar  •  Census",
            font=font(8), fill=MUTED)
     d.text((W - M - 210, y), "THE WORLD TODAY  •  27 NOV 2026", font=font(8, True), fill=MUTED)
     return img
